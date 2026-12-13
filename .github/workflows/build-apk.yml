@@ -27,15 +27,6 @@ jobs:
       - name: Extract project
         run: unzip -q AamirAI-mobile-build-kit.zip -d source
 
-      - name: Fix accessibility description error
-        run: |
-          cat << 'EOF' > source/AamirAI/app/src/main/res/values/strings.xml
-          <resources>
-              <string name="accessibility_service_description">Allows Aamir AI to read visible UI elements and perform requested taps and gestures.</string>
-          </resources>
-          EOF
-          sed -i 's/Allows Aamir AI to read visible UI elements and perform requested taps and gestures\./@string\/accessibility_service_description/g' source/AamirAI/app/src/main/res/xml/accessibility_service_config.xml
-
       - name: Build APK
         working-directory: source/AamirAI
         run: gradle --no-daemon :app:assembleDebug --stacktrace
